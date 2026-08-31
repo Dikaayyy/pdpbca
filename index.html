@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal Pengajuan Kredit PT JKL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1E2530;--ink-soft:#4A5060;--paper:#F6F3EC;--surface:#FFF;--line:#DDD7C8;--accent:#A9661E;--accent-soft:#F1E3D0;--success:#2F6B4F;--success-soft:#E1EDE6;--danger:#A83232;--danger-soft:#F5E2E1;--pending:#8A6416;--pending-soft:#F1E9D3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;font-weight:600;margin:0}
+  .mono{font-family:'IBM Plex Mono',monospace}
+  header.top{border-bottom:1px solid var(--line);background:var(--surface);padding:20px 32px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  .brand{display:flex;align-items:baseline;gap:10px}.brand h1{font-size:20px;letter-spacing:-.01em}.brand span{font-size:12px;color:var(--ink-soft)}
+  .roles{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.roles button{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:9px 16px;border:none;background:var(--surface);color:var(--ink-soft);cursor:pointer;border-right:1px solid var(--line)}.roles button:last-child{border-right:none}.roles button.active{background:var(--ink);color:var(--paper)}
+  main{max-width:1040px;margin:0 auto;padding:32px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}.stat .n{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:500}.stat .l{font-size:12px;color:var(--ink-soft);margin-top:4px}
+  section.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px;margin-bottom:20px}section.card h2{font-size:16px;margin-bottom:4px}section.card .sub{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+  .grid3,.grid2{display:grid;gap:14px}.grid3{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:repeat(2,1fr)}
+  .field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--ink-soft)}.field input,.field select{font-family:'Inter',sans-serif;font-size:14px;padding:9px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink)}.field input:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}.field.readonly input{background:var(--accent-soft);color:var(--accent);font-family:'IBM Plex Mono',monospace}.field-error{border-color:var(--danger)!important}.err-msg{font-size:12px;color:var(--danger);min-height:16px}
+  .group-title{font-size:13px;font-weight:500;color:var(--ink-soft);margin:22px 0 12px;border-bottom:1px solid var(--line);padding-bottom:8px}.group-title:first-of-type{margin-top:0}
+  .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .doc-row{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:8px;padding:10px 14px;background:var(--paper)}.doc-row.done{border-color:var(--success);background:var(--success-soft)}.doc-row .name{font-size:13px}.doc-row button{font-size:12px;font-weight:500;font-family:'Inter',sans-serif;padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:var(--surface);cursor:pointer;color:var(--ink)}.doc-row.done button{background:var(--success);border-color:var(--success);color:#fff}
+  .btn-primary{font-family:'Inter',sans-serif;font-weight:500;font-size:14px;background:var(--ink);color:var(--paper);border:none;border-radius:8px;padding:12px 22px;cursor:pointer;margin-top:20px}.btn-primary:hover{background:#2C3444}.btn-secondary{font-family:'Inter',sans-serif;font-weight:500;font-size:13px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}.btn-success{background:var(--success);color:#fff;border:none}.btn-danger{background:var(--danger);color:#fff;border:none}
+  table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;color:var(--ink-soft);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}td{padding:12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:middle}tr:last-child td{border-bottom:none}.id-cell{font-family:'IBM Plex Mono',monospace;color:var(--ink-soft)}
+  .badge{display:inline-block;font-size:11px;font-weight:500;padding:4px 10px;border-radius:20px}.badge.pending{background:var(--pending-soft);color:var(--pending)}.badge.approved{background:var(--success-soft);color:var(--success)}.badge.rejected{background:var(--danger-soft);color:var(--danger)}.badge.done{background:var(--ink);color:var(--paper)}
+  .track{display:flex;gap:4px;align-items:center}.dot{width:8px;height:8px;border-radius:50%;background:var(--line)}.dot.on{background:var(--accent)}.row-actions{display:flex;gap:8px}.empty{text-align:center;padding:40px 20px;color:var(--ink-soft);font-size:13px}.amt{font-family:'IBM Plex Mono',monospace}
+  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid3,.grid2,.docs{grid-template-columns:1fr}main{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <h1>Portal Pengajuan Kredit</h1>
+    <span>PT JKL</span>
+  </div>
+  <div class="roles" id="roleSwitch">
+    <button data-role="marketing" class="active">Marketing</button>
+    <button data-role="atasan">Atasan marketing</button>
+    <button data-role="admin">Admin backoffice</button>
+  </div>
+</header>
+
+<main>
+  <div class="stats" id="stats"></div>
+  <div id="viewMarketing"></div>
+  <div id="viewAtasan" style="display:none"></div>
+  <div id="viewAdmin" style="display:none"></div>
+</main>
+
+<script>
+const state = { pengajuanList: [], idCounter: 1, currentRole: 'marketing', draft: createDraft() };
+const fmtRp = n => `Rp ${(Number(n) || 0).toLocaleString('id-ID')}`;
+const fieldMap = { nama: 'nama', nik: 'nik', tgl: 'tglLahir', kawin: 'statusKawin', dealer: 'dealer', merk: 'merk', model: 'model', tipe: 'tipe', warna: 'warna', harga: 'harga', asuransi: 'asuransi', dp: 'dp', lama: 'lamaKredit' };
+const groupA = [
+  { key: 'nama', label: 'Nama lengkap' },
+  { key: 'nik', label: 'NIK', max: 16 },
+  { key: 'tgl', label: 'Tanggal lahir', type: 'date' },
+  { key: 'kawin', label: 'Status perkawinan', type: 'select', options: ['Belum kawin', 'Kawin'] }
+];
+const groupB = [
+  { key: 'dealer', label: 'Dealer' },
+  { key: 'merk', label: 'Merk kendaraan' },
+  { key: 'model', label: 'Model kendaraan' },
+  { key: 'tipe', label: 'Tipe kendaraan' },
+  { key: 'warna', label: 'Warna kendaraan' },
+  { key: 'harga', label: 'Harga kendaraan (Rp)', type: 'number', mono: true }
+];
+const groupC = [
+  { key: 'asuransi', label: 'Asuransi', type: 'select', options: ['All Risk', 'TLO'] },
+  { key: 'dp', label: 'Down payment (Rp)', type: 'number', mono: true },
+  { key: 'lama', label: 'Lama kredit (bulan)', type: 'number', mono: true }
+];
+const docs = [
+  ['ktp', 'KTP'], ['bukti', 'Bukti bayar tanda jadi'], ['form', 'Form aplikasi pengajuan'], ['kk', 'Kartu keluarga']
+];
+
+function createDraft() {
+  return { nama: '', nik: '', tglLahir: '', statusKawin: 'Belum kawin', dealer: '', merk: '', model: '', tipe: '', warna: '', harga: '', asuransi: 'All Risk', dp: '', lamaKredit: '', docs: { ktp: false, bukti: false, form: false, kk: false } };
+}
+function calcAngsuran(d = state.draft) {
+  const harga = Number(d.harga) || 0, dp = Number(d.dp) || 0, lama = Number(d.lamaKredit) || 0;
+  return lama ? Math.round(Math.max(harga - dp, 0) / lama) : 0;
+}
+function statusBadge(p) {
+  if (p.status === 'ditolak') return '<span class="badge rejected">Ditolak</span>';
+  if (p.dicairkan) return '<span class="badge done">Dana cair</span>';
+  if (p.status === 'disetujui') return '<span class="badge approved">Disetujui</span>';
+  return '<span class="badge pending">Menunggu approval</span>';
+}
+function trackHtml(p) {
+  const idx = p.status === 'ditolak' ? -1 : p.dicairkan ? 5 : p.signed ? 4 : p.docGenerated ? 3 : p.status === 'disetujui' ? 2 : 1;
+  return `<div class="track">${[1, 2, 3, 4, 5].map(i => `<div class="dot ${i <= idx ? 'on' : ''}"></div>`).join('')}</div>`;
+}
+function renderStats() {
+  const total = state.pengajuanList.length, menunggu = state.pengajuanList.filter(p => p.status === 'menunggu').length, disetujui = state.pengajuanList.filter(p => p.status === 'disetujui').length, selesai = state.pengajuanList.filter(p => p.dicairkan).length;
+  document.getElementById('stats').innerHTML = ['Total pengajuan', 'Menunggu approval', 'Disetujui', 'Dana cair'].map((label, i) => `<div class="stat"><div class="n">${[total, menunggu, disetujui, selesai][i]}</div><div class="l">${label}</div></div>`).join('');
+}
+function fieldHtml(f, d) {
+  const val = d[f.key] ?? '';
+  const isNumeric = ['harga', 'dp', 'lama'].includes(f.key);
+  const readOnly = Boolean(f.readonly);
+  if (f.type === 'select') {
+    return `<div class="field"><label>${f.label}</label><select id="f_${f.key}">${f.options.map(v => `<option ${val === v ? 'selected' : ''}>${v}</option>`).join('')}</select></div>`;
+  }
+  return `<div class="field ${readOnly ? 'readonly' : ''}"><label>${f.label}</label><input id="f_${f.key}" class="${f.mono ? 'mono' : ''}" type="${isNumeric ? 'text' : (f.type || 'text')}" inputmode="${isNumeric ? 'numeric' : ''}" ${readOnly ? 'readonly' : ''} ${f.max ? `maxlength="${f.max}"` : ''} value="${val}"></div>`;
+}
+function docRow(key, label, d) {
+  const done = !!d.docs[key];
+  return `<div class="doc-row ${done ? 'done' : ''}"><span class="name">${label}</span><button data-doc="${key}">${done ? 'Terupload ✓' : 'Upload'}</button></div>`;
+}
+function renderMarketing() {
+  const d = state.draft, angsuran = calcAngsuran(d), el = document.getElementById('viewMarketing');
+  el.innerHTML = `
+    <section class="card">
+      <h2>Form pengajuan kredit kendaraan</h2>
+      <div class="sub">Data konsumen, kendaraan, dan pinjaman langsung tersimpan digital, tanpa fotokopi.</div>
+      <div class="group-title">Data konsumen</div>
+      <div class="grid3">${groupA.map(f => fieldHtml(f, d)).join('')}</div>
+      <div class="group-title">Data kendaraan</div>
+      <div class="grid3">${groupB.map(f => fieldHtml(f, d)).join('')}</div>
+      <div class="group-title">Data pinjaman</div>
+      <div class="grid3">${groupC.map(f => fieldHtml(f, d)).join('')}</div>
+      <div class="grid3" style="margin-top:14px"><div class="field readonly"><label>Estimasi angsuran/bulan</label><input data-field="angsuran" class="mono" value="${fmtRp(angsuran)}" readonly></div></div>
+      <div class="group-title">Dokumen pendukung</div>
+      <div class="docs">${docs.map(([key, label]) => docRow(key, label, d)).join('')}</div>
+      <div class="err-msg" id="formErr"></div>
+      <button class="btn-primary" id="submitPengajuan">Ajukan kredit</button>
+    </section>
+    <section class="card">
+      <h2>Riwayat pengajuan saya</h2>
+      <div class="sub">Status berjalan otomatis, tanpa perlu menelepon atau menyusul dokumen fisik.</div>
+      ${renderHistoryTable()}
+    </section>`;
+  bindMarketingEvents();
+}
+function renderHistoryTable() {
+  if (!state.pengajuanList.length) return '<div class="empty">Belum ada pengajuan yang dikirim.</div>';
+  return `<table><thead><tr><th>No. pengajuan</th><th>Konsumen</th><th>Harga kendaraan</th><th>Status</th><th>Progres</th></tr></thead><tbody>${state.pengajuanList.slice().reverse().map(p => `<tr><td class="id-cell">JKL-${String(p.id).padStart(4, '0')}</td><td>${p.nama}</td><td class="amt">${fmtRp(p.harga)}</td><td>${statusBadge(p)}</td><td>${trackHtml(p)}</td></tr>`).join('')}</tbody></table>`;
+}
+function bindMarketingEvents() {
+  ['nama', 'nik', 'tgl', 'kawin', 'dealer', 'merk', 'model', 'tipe', 'warna', 'harga', 'asuransi', 'dp', 'lama'].forEach(key => {
+    const field = document.getElementById(`f_${key}`);
+    if (!field) return;
+    field.addEventListener('input', () => {
+      const isNumericField = ['harga', 'dp', 'lama'].includes(key);
+      state.draft[fieldMap[key]] = isNumericField ? field.value.replace(/[^\d]/g, '') : field.value;
+      if (isNumericField) {
+        const angsuran = calcAngsuran(state.draft);
+        const estimate = document.querySelector('#viewMarketing [data-field="angsuran"]');
+        if (estimate) estimate.value = fmtRp(angsuran);
+      }
+    });
+    field.addEventListener('change', () => {
+      state.draft[fieldMap[key]] = field.value;
+    });
+  });
+  document.querySelectorAll('[data-doc]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.draft.docs[btn.dataset.doc] = !state.draft.docs[btn.dataset.doc];
+      renderMarketing();
+    });
+  });
+  document.getElementById('submitPengajuan')?.addEventListener('click', () => {
+    const missing = [];
+    if (!state.draft.nama) missing.push('nama');
+    if (!state.draft.nik || state.draft.nik.length < 16) missing.push('NIK (16 digit)');
+    if (!state.draft.harga) missing.push('harga kendaraan');
+    if (!state.draft.dp) missing.push('down payment');
+    if (!state.draft.lamaKredit) missing.push('lama kredit');
+    if (Object.values(state.draft.docs).some(v => !v)) missing.push('seluruh dokumen pendukung');
+    const err = document.getElementById('formErr');
+    if (missing.length) return err.textContent = 'Lengkapi dulu: ' + missing.join(', ') + '.';
+    err.textContent = '';
+    state.pengajuanList.push({ id: state.idCounter++, ...structuredClone(state.draft), status: 'menunggu', docGenerated: false, signed: false, dicairkan: false });
+    state.draft = createDraft();
+    renderAll();
+  });
+}
+function calcAngsuranFor(p) {
+  const lama = Number(p.lamaKredit) || 0;
+  return lama ? Math.round(Math.max((Number(p.harga) || 0) - (Number(p.dp) || 0), 0) / lama) : 0;
+}
+function renderAtasan() {
+  const el = document.getElementById('viewAtasan');
+  const pending = state.pengajuanList.filter(p => p.status === 'menunggu');
+  const rows = state.pengajuanList.slice().reverse().map(p => `<tr><td class="id-cell">JKL-${String(p.id).padStart(4, '0')}</td><td>${p.nama}<br><span style="color:var(--ink-soft);font-size:12px">${p.merk} ${p.model} · ${p.tipe}</span></td><td class="amt">${fmtRp(p.harga)}</td><td class="amt">${fmtRp(calcAngsuranFor(p))}/bln</td><td>${statusBadge(p)}</td><td>${p.status === 'menunggu' ? `<div class="row-actions"><button class="btn-secondary btn-success" data-approve="${p.id}">Setujui</button><button class="btn-secondary btn-danger" data-reject="${p.id}">Tolak</button></div>` : '<span style="color:var(--ink-soft);font-size:12px">Sudah diproses</span>'}</td></tr>`).join('');
+  el.innerHTML = `<section class="card"><h2>Dashboard approval</h2><div class="sub">${pending.length} pengajuan menunggu keputusan Anda, approval langsung tercatat di sistem, tanpa laporan fisik.</div>${!state.pengajuanList.length ? '<div class="empty">Belum ada pengajuan masuk.</div>' : `<table><thead><tr><th>No. pengajuan</th><th>Konsumen &amp; kendaraan</th><th>Harga</th><th>Angsuran</th><th>Status</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table>`}</section>`;
+  el.querySelectorAll('[data-approve]').forEach(btn => btn.addEventListener('click', () => {
+    const p = state.pengajuanList.find(x => x.id == btn.dataset.approve); p.status = 'disetujui'; renderAll();
+  }));
+  el.querySelectorAll('[data-reject]').forEach(btn => btn.addEventListener('click', () => {
+    const p = state.pengajuanList.find(x => x.id == btn.dataset.reject); p.status = 'ditolak'; renderAll();
+  }));
+}
+function renderAdmin() {
+  const el = document.getElementById('viewAdmin');
+  const active = state.pengajuanList.filter(p => p.status === 'disetujui');
+  if (!active.length) return el.innerHTML = '<section class="card"><h2>Pemrosesan dokumen &amp; pencairan dana</h2><div class="sub">Menunggu pengajuan yang sudah disetujui atasan marketing.</div><div class="empty">Belum ada pengajuan yang disetujui.</div></section>';
+  const rows = active.slice().reverse().map(p => {
+    let action = '';
+    if (!p.docGenerated) action = `<button class="btn-secondary" data-gen="${p.id}">Generate kontrak &amp; PO</button>`;
+    else if (!p.signed) action = `<button class="btn-secondary" data-sign="${p.id}">Tandai sudah TTD digital</button>`;
+    else if (!p.dicairkan) action = `<button class="btn-secondary btn-success" data-cair="${p.id}">Cairkan dana</button>`;
+    else action = '<span class="badge done">Selesai</span>';
+    return `<tr><td class="id-cell">JKL-${String(p.id).padStart(4, '0')}</td><td>${p.nama}</td><td class="amt">${fmtRp(p.harga)}</td><td>${trackHtml(p)}</td><td>${action}</td></tr>`;
+  }).join('');
+  el.innerHTML = `<section class="card"><h2>Pemrosesan dokumen &amp; pencairan dana</h2><div class="sub">Dokumen kontrak &amp; PO digenerate otomatis, tanda tangan digital menggantikan TTD fisik &amp; scan.</div><table><thead><tr><th>No. pengajuan</th><th>Konsumen</th><th>Harga</th><th>Progres</th><th>Aksi</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+  el.querySelectorAll('[data-gen]').forEach(btn => btn.addEventListener('click', () => { state.pengajuanList.find(x => x.id == btn.dataset.gen).docGenerated = true; renderAll(); }));
+  el.querySelectorAll('[data-sign]').forEach(btn => btn.addEventListener('click', () => { state.pengajuanList.find(x => x.id == btn.dataset.sign).signed = true; renderAll(); }));
+  el.querySelectorAll('[data-cair]').forEach(btn => btn.addEventListener('click', () => { state.pengajuanList.find(x => x.id == btn.dataset.cair).dicairkan = true; renderAll(); }));
+}
+function renderAll() {
+  renderStats(); renderMarketing(); renderAtasan(); renderAdmin();
+}
+
+document.getElementById('roleSwitch').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-role]');
+  if (!btn) return;
+  state.currentRole = btn.dataset.role;
+  document.querySelectorAll('#roleSwitch button').forEach(b => b.classList.toggle('active', b === btn));
+  document.getElementById('viewMarketing').style.display = state.currentRole === 'marketing' ? 'block' : 'none';
+  document.getElementById('viewAtasan').style.display = state.currentRole === 'atasan' ? 'block' : 'none';
+  document.getElementById('viewAdmin').style.display = state.currentRole === 'admin' ? 'block' : 'none';
+});
+renderAll();
+</script>
+</body>
+</html>
